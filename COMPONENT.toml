@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-dpkg-realpath"
+tier = 2
+stability = "beta"
+language = "rust"
+description = "dpkg-realpath-compatible userspace path canonicalizer with root prefix"
+upstream = []
+
+[contract]
+provides = ["dpkg-realpath", "sigmaos-dpkg-realpath"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test; 51/51 differential scenarios vs real dpkg-realpath 1.22.6"
+next_milestone = "realpath(1) stderr passthrough for option-looking --root values"

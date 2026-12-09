@@ -1,0 +1,14 @@
+[package]
+name = "sigmaos-dpkg-realpath"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "dpkg-realpath-compatible userspace path canonicalizer"
+
+[lib]
+name = "sigmaos_dpkg_realpath"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dpkg-realpath"
+path = "src/main.rs"
