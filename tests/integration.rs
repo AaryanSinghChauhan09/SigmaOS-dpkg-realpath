@@ -108,3 +108,78 @@ fn arranges_acts_and_asserts_normalize_root() {
     assert_eq!(dr::normalize_root("/definitely/not/here"), "");
     assert_eq!(dr::normalize_root("/"), "");
 }
+
+#[test]
+fn arranges_acts_and_asserts_binary_existing_path_resolves() {
+    // Arrange: use the CLI binary to canonicalize /tmp (always exists)
+    let bin = env!("CARGO_BIN_EXE_dpkg-realpath");
+    // Act
+    let out = std::process::Command::new(bin)
+        .arg("/tmp")
+        .output()
+        .unwrap();
+    // Assert: exits 0 and prints a path ending with newline
+    assert!(out.status.success(), "resolving /tmp should succeed");
+    let stdout = String::from_utf8(out.stdout).unwrap();
+    assert!(
+        stdout.ends_with('\n'),
+        "output should end with newline: {:?}",
+        stdout
+    );
+    assert!(!stdout.trim().is_empty(), "output should not be empty");
+}
+
+#[test]
+fn arranges_acts_and_asserts_binary_zero_flag_ends_with_nul() {
+    // Arrange
+    let bin = env!("CARGO_BIN_EXE_dpkg-realpath");
+    // Act: -z flag causes output to end with NUL instead of newline
+    let out = std::process::Command::new(bin)
+        .args(["-z", "/tmp"])
+        .output()
+        .unwrap();
+    // Assert
+    assert!(out.status.success());
+    assert!(
+        out.stdout.last() == Some(&0u8),
+        "output should end with NUL byte"
+    );
+    assert!(
+        out.stdout.last() != Some(&b'\n'),
+        "output should not end with newline when -z is set"
+    );
+}
+
+#[test]
+fn arranges_acts_and_asserts_binary_help_flag() {
+    // Arrange
+    let bin = env!("CARGO_BIN_EXE_dpkg-realpath");
+    // Act
+    let out = std::process::Command::new(bin)
+        .arg("--help")
+        .output()
+        .unwrap();
+    // Assert: exits 0 and prints usage
+    assert!(out.status.success());
+    let stdout = String::from_utf8(out.stdout).unwrap();
+    assert!(
+        stdout.contains("Usage: dpkg-realpath"),
+        "help output: {stdout}"
+    );
+}
+
+#[test]
+fn arranges_acts_and_asserts_binary_unknown_flag_exits_nonzero() {
+    // Arrange
+    let bin = env!("CARGO_BIN_EXE_dpkg-realpath");
+    // Act
+    let out = std::process::Command::new(bin)
+        .arg("--no-such-flag")
+        .output()
+        .unwrap();
+    // Assert: unknown flag causes nonzero exit
+    assert!(
+        !out.status.success(),
+        "unknown flag should cause nonzero exit"
+    );
+}
