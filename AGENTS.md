@@ -34,3 +34,7 @@ cargo fmt --check
   `shift: can't shift that many` diagnostic, exit 2.
 - Differential-verified: 51/51 scenarios identical vs real
   dpkg-realpath 1.22.6 (stdout/stderr/rc).
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-dpkg-realpath-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
