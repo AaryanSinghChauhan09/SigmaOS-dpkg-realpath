@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dpkg-realpath-maintenance
-description: Maintain SigmaOS-dpkg-realpath (system): dpkg-realpath-compatible userspace path canonicalizer with root prefix
+description: "Maintain SigmaOS-dpkg-realpath (system): dpkg-realpath-compatible userspace path canonicalizer with root prefix"
 ---
 
 # SigmaOS-dpkg-realpath Maintenance & Parity Skill
