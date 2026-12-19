@@ -12,5 +12,5 @@ depends_on = []
 
 [maturity]
 status = "Implemented"
-test_evidence = "cargo test; 51/51 differential scenarios vs real dpkg-realpath 1.22.6"
+test_evidence = "cargo test; 51/51 differential scenarios vs real dpkg-realpath 1.22.6; tests/build-deb.sh PASS"
 next_milestone = "realpath(1) stderr passthrough for option-looking --root values"
