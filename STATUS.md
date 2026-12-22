@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  dpkg-realpath  sigmaos-dpkg-realpath
+- Provides:  `dpkg-realpath`, `sigmaos-dpkg-realpath`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
