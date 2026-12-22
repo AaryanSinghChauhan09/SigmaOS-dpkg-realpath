@@ -6,7 +6,7 @@ dpkg-realpath-compatible userspace path canonicalizer with root prefix
 
 SigmaOS-dpkg-realpath is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `dpkg-realpath` `sigmaos-dpkg-realpath`
+**Provides:** `dpkg-realpath`, `sigmaos-dpkg-realpath`
 
 **Depends on:** (none)
 
