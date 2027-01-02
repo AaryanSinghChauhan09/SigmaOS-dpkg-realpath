@@ -1,6 +1,7 @@
 ## SigmaOS-dpkg-realpath
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-dpkg-realpath — Development Plan
 - [dpkg-realpath_Wiki](dpkg-realpath_Wiki.md) — SigmaOS-dpkg-realpath Component Wiki
 
 ## Fleet
