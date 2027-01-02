@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! dpkg-realpath CLI — drop-in compatible with the reference script.
 
 use sigmaos_dpkg_realpath as dr;
